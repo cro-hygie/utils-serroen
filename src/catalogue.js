@@ -11,7 +11,7 @@ export const catalogue = [
   ...videosBiologie.map(([titre, fichier]) => ({
     titre,
     matiere: "biologie",
-    chapitre: "Vidéos à revoir",
+    chapitre: "La respiration des animaux aquatiques",
     fichier: "videos/" + fichier,
   })),
 ];

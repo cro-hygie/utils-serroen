@@ -1,5 +1,5 @@
 export const matieres = [
-  { id: "biologie", nom: "Biologie", icone: "🌿" },
-  { id: "physique", nom: "Physique", icone: "⚡" },
-  { id: "chimie", nom: "Chimie", icone: "🧪" },
+  { id: "biologie", nom: "Biologie" },
+  { id: "physique", nom: "Physique" },
+  { id: "chimie", nom: "Chimie" },
 ];

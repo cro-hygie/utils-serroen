@@ -1,6 +1,7 @@
 ---
 import Cahier from "../layouts/Cahier.astro";
 import { matieres } from "../matieres.js";
+import { catalogue } from "../catalogue.js";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
@@ -18,13 +19,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <section class="subjects" aria-labelledby="matieres">
     <h2 id="matieres">Quelle matière veux-tu revoir ?</h2>
     <nav class="tabs" aria-label="Matières">
-      {matieres.map(({ id, nom, icone }) => (
-        <a class:list={["tab", id]} href={base + "/" + id + "/"}>
-          <span aria-hidden="true">{icone}</span>
-          <strong>{nom}</strong>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      ))}
+      {matieres.map(({ id, nom }) => {
+        const total = catalogue.filter((video) => video.matiere === id).length;
+        const disponibilite = total === 0 ? "Vidéos à venir" : total === 1 ? "1 vidéo" : total + " vidéos";
+        return (
+          <a class:list={["tab", id]} href={base + "/" + id + "/"}>
+            <img class="tab-drawing" src={`${base}/matieres/${id}.png`} width="192" height="192" alt="" />
+            <span class="tab-label">
+              <strong>{nom}</strong>
+              <small>{disponibilite}</small>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        );
+      })}
     </nav>
   </section>
 </Cahier>

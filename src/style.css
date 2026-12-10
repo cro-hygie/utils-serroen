@@ -96,11 +96,13 @@ h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 18px; }
 .physique { --subject: #ffe8ad; --subject-ink: #643b09; }
 .chimie { --subject: #eedff8; --subject-ink: #593881; }
 .tab {
-  min-height: 110px;
-  display: flex;
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(58px, 9vw, 108px);
+  grid-template-areas: "label dessin" "fleche dessin";
   align-items: center;
-  gap: 12px;
-  padding: 18px;
+  gap: 8px;
+  padding: 18px clamp(14px, 2vw, 24px);
   border: 1px solid var(--subject-ink);
   border-radius: 15px 15px 5px 5px;
   box-shadow: 0 4px 0 var(--subject-ink);
@@ -108,19 +110,35 @@ h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 18px; }
   color: var(--subject-ink);
   text-decoration: none;
   transition: transform 140ms, box-shadow 140ms;
-  font-size: clamp(1rem, 2vw, 1.4rem);
 }
-.tab > span:first-child { font-size: 1.45em; }
+.tab-drawing { grid-area: dessin; display: block; width: 100%; height: auto; }
+.tab-label { grid-area: label; display: grid; gap: 4px; }
+.tab-label strong {
+  font: 400 clamp(1.35rem, 2.8vw, 2rem) / 1 "Patrick Hand", "Trebuchet MS", system-ui, sans-serif;
+}
+.tab-label small { font-size: .82rem; }
 .tab:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--subject-ink); }
 .tab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--subject-ink); }
-.arrow { margin-left: auto; }
+.arrow {
+  grid-area: fleche;
+  justify-self: start;
+  padding-inline: 8px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  background: var(--paper);
+  line-height: 1.35;
+}
 
 .subject-page { padding-block: 24px 56px; }
 .subject-page h1 {
   background: var(--subject);
+  background-image:
+    linear-gradient(#192f4a12 1px, transparent 1px),
+    linear-gradient(90deg, #192f4a12 1px, transparent 1px);
+  background-size: 18px 18px;
   color: var(--subject-ink);
   padding: clamp(24px, 5vw, 48px);
-  border-radius: 15px 15px 5px 5px;
+  border-radius: 5px 25px 8px 8px;
   border-bottom: 3px solid var(--subject-ink);
 }
 .back { display: inline-block; padding-block: 10px; margin-bottom: 12px; font-weight: bold; text-underline-offset: .2em; }
@@ -141,9 +159,11 @@ footer { border-top: 1px solid var(--line); padding-block: 18px 24px; color: var
   .cover::before { left: 11px; }
   .drawing { width: min(43%, 135px); justify-self: end; margin-top: 8px; }
   .tabs, .videos { grid-template-columns: 1fr; }
-  .tab { min-height: 70px; }
+  .tab { min-height: 116px; grid-template-columns: minmax(0, 1fr) 84px; }
+  .tab-label strong { font-size: 1.75rem; }
   .subjects { padding-block: 32px 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tab { transition: none; }
 }
+  .tab:hover, .tab:active { transform: none; }
