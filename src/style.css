@@ -25,16 +25,8 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
   gap: 12px;
 }
 .bar p { color: var(--muted); font-size: .9rem; margin: 0; }
-.brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 800; text-decoration: none; }
-.brand span {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 9px;
-  background: var(--blue);
-  color: white;
-}
+.brand { width: min(320px, 100%); }
+.brand img { display: block; width: 100%; height: auto; }
 main { flex: 1; }
 
 .cover {
@@ -134,7 +126,6 @@ footer { border-top: 1px solid var(--line); padding-block: 18px 24px; color: var
 @media (max-width: 650px) {
   .bar, main, footer { width: calc(100% - 32px); }
   .bar { align-items: flex-start; justify-content: center; flex-direction: column; gap: 5px; padding-block: 12px; }
-  .bar p { padding-left: 45px; }
   .cover { min-height: 0; grid-template-columns: 1fr; gap: 0; padding: 30px 26px; }
   .cover::before { left: 11px; }
   .drawing { width: min(43%, 135px); justify-self: end; margin-top: 8px; }

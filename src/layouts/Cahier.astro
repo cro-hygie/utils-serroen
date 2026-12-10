@@ -3,6 +3,7 @@ import "../style.css";
 
 const { titre = "La boîte à outils sciences · Madame Serroen" } = Astro.props;
 const accueil = import.meta.env.BASE_URL;
+const identite = `${accueil.replace(/\/?$/, "/")}identite/`;
 ---
 <!doctype html>
 <html lang="fr-BE">
@@ -10,11 +11,14 @@ const accueil = import.meta.env.BASE_URL;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5eb">
+  <link rel="icon" type="image/png" href={`${identite}symbole-cahier-boite-serroen.png`}>
   <title>{titre}</title>
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href={accueil} aria-label="Madame Serroen, accueil"><span aria-hidden="true">✦</span> Madame Serroen</a>
+    <a class="brand" href={accueil}>
+      <img src={`${identite}logo-cahier-boite-serroen.png`} width="1400" height="300" alt="Madame Serroen, Boîte à outils sciences — accueil">
+    </a>
     <p>Sciences <span aria-hidden="true">/</span> 1re à 3e secondaire</p>
   </header>
   <main id="contenu"><slot /></main>
