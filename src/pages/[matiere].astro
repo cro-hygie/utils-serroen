@@ -1,0 +1,68 @@
+---
+import Cahier from "../layouts/Cahier.astro";
+import { catalogue } from "../catalogue.js";
+import { matieres } from "../matieres.js";
+
+export function getStaticPaths() {
+  return matieres.map(({ id, nom }) => ({
+    params: { matiere: id },
+    props: { id, nom },
+  }));
+}
+
+const { id, nom } = Astro.props;
+const accueil = import.meta.env.BASE_URL;
+const base = accueil.replace(/\/$/, "");
+const groupes = new Map();
+
+for (const video of catalogue) {
+  if (video.matiere !== id) continue;
+  const cle = JSON.stringify([video.annee, video.chapitre]);
+  if (!groupes.has(cle)) groupes.set(cle, []);
+  groupes.get(cle).push(video);
+}
+
+const chapitres = [...groupes.values()].sort(([a], [b]) => (a.annee ?? 4) - (b.annee ?? 4));
+---
+<Cahier titre={nom + " · La boîte à outils sciences · Madame Serroen"}>
+  <section class:list={["subject-page", id]} aria-labelledby="titre-matiere">
+    <a class="back" href={accueil}>← Toutes les matières</a>
+    <h1 id="titre-matiere">{nom}</h1>
+    {chapitres.length === 0 && (
+      <p class="empty">Les vidéos de cette matière seront ajoutées au fil des cours.</p>
+    )}
+    {chapitres.map((videos) => {
+      const { annee, chapitre } = videos[0];
+      const niveau = annee === 1 ? "1re" : annee + "e";
+
+      return (
+        <section class="chapter">
+          {annee && <p class="level">{niveau} secondaire</p>}
+          <h2>{chapitre}</h2>
+          <div class="videos">
+            {videos.map(({ titre, fichier }) => (
+              <article class="video">
+                <h3>{titre}</h3>
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  aria-label={titre}
+                  src={base + "/" + fichier.split("/").map(encodeURIComponent).join("/")}
+                ></video>
+                <p class="video-error" hidden>Cette vidéo est momentanément indisponible.</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </section>
+</Cahier>
+<script>
+  for (const video of document.querySelectorAll("video")) {
+    video.addEventListener("error", () => {
+      video.parentElement?.querySelector(".video-error")?.removeAttribute("hidden");
+    });
+  }
+</script>
