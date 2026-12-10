@@ -37,10 +37,12 @@ const chapitres = [...groupes.values()].sort(([a], [b]) => (a.annee ?? 4) - (b.a
 
       return (
         <section class="chapter">
-          {annee && <p class="level">{niveau} secondaire</p>}
-          <h2>{chapitre}</h2>
+          <header class="chapter-heading">
+            <p class="level">Chapitre{annee && ` · ${niveau} secondaire`}</p>
+            <h2>{chapitre}</h2>
+          </header>
           <div class="videos">
-            {videos.map(({ titre, fichier }) => (
+            {videos.map(({ titre, fichier, description }) => (
               <article class="video">
                 <h3>{titre}</h3>
                 <video
@@ -51,6 +53,7 @@ const chapitres = [...groupes.values()].sort(([a], [b]) => (a.annee ?? 4) - (b.a
                   src={base + "/" + fichier.split("/").map(encodeURIComponent).join("/")}
                 ></video>
                 <p class="video-error" hidden>Cette vidéo est momentanément indisponible.</p>
+                {description && <p class="video-description">{description}</p>}
               </article>
             ))}
           </div>
