@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("./fonts/patrick-hand-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #f7f5eb;
@@ -55,10 +63,13 @@ main { flex: 1; }
   z-index: -1;
 }
 h1, h2, h3, p { margin-block-start: 0; }
+h1, h2, h3 {
+  font-family: "Patrick Hand", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 400;
+}
 h1 {
   font-size: clamp(2.5rem, 6.4vw, 5.4rem);
-  line-height: .98;
-  letter-spacing: -.06em;
+  line-height: 1.05;
   margin-bottom: 24px;
 }
 .cover h1 em { font-style: normal; color: var(--blue); text-decoration: underline #f1bd45; text-decoration-thickness: .075em; text-underline-offset: .11em; }
@@ -79,7 +90,7 @@ h1 {
 .plus { bottom: 4%; left: 3%; }
 
 .subjects { padding-block: 46px 52px; }
-h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; margin-bottom: 18px; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 18px; }
 .tabs, .videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .biologie { --subject: #e2f0cf; --subject-ink: #29552e; }
 .physique { --subject: #ffe8ad; --subject-ink: #643b09; }
